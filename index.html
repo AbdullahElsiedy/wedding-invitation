@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta property="og:title" content="دعوة فرح عبدالله وأماني 💍">
+<meta property="og:description" content="الأربعاء 16 ديسمبر بعد صلاة العشاء — مسجد فريد خميس، العاشر من رمضان">
+<meta property="og:image" content="media/w1.jpg">
+</head>
+<body>
+<title>عبدالله وأماني</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#b8955a; --gold-light:#e6d2a8; --ink:#3b2f2a; --cream:#fbf7f1; --blush:#f7ecea; --rose:#a8232b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.7}
+  body.locked{overflow:hidden;height:100vh}
+  .script{font-family:'Aref Ruqaa',serif}
+  .names-font{font-family:'Noto Nastaliq Urdu','Aref Ruqaa',serif;font-weight:700}
+
+  /* ===== Envelope intro ===== */
+  #intro{cursor:pointer;position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+    background:radial-gradient(circle at 50% 40%,#fffaf2 0%,var(--blush) 70%);transition:opacity 1s ease,visibility 1s}
+  #intro.gone{opacity:0;visibility:hidden}
+  .envelope{position:relative;width:min(320px,80vw);aspect-ratio:1.45;cursor:pointer;perspective:900px}
+  .env-back{position:absolute;inset:0;background:#e9d6c3;border-radius:6px;box-shadow:0 20px 40px rgba(80,50,30,.18)}
+  .env-letter{position:absolute;left:8%;right:8%;top:10%;bottom:8%;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;color:var(--gold);transition:transform 1s .5s ease}
+  .env-front{position:absolute;inset:0;border-radius:6px;overflow:hidden;pointer-events:none}
+  .env-front::before,.env-front::after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:calc(min(320px,80vw)/1.45*.62) solid #f1e2d1}
+  .env-front::before{left:0;border-right:calc(min(320px,80vw)*.5) solid transparent}
+  .env-front::after{right:0;border-left:calc(min(320px,80vw)*.5) solid transparent}
+  .env-flap{position:absolute;top:0;left:0;right:0;height:60%;transform-origin:top;transition:transform .7s ease;z-index:3}
+  .env-flap::before{content:"";position:absolute;inset:0;background:#dfc6ad;clip-path:polygon(0 0,100% 0,50% 100%)}
+  .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;z-index:4;
+    background:radial-gradient(circle at 35% 35%,#d0454c,#8c1a21);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);transition:opacity .4s}
+  .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+  .envelope.open .seal{opacity:0}
+  .envelope:not(.open) .env-letter{color:transparent}
+  .envelope.open .env-letter{transform:translateY(-55%)}
+  .tap{font-family:'Aref Ruqaa',serif;font-size:1.35rem;color:var(--rose);animation:pulse 1.8s infinite}
+  .mono{position:relative;width:200px;height:200px;margin-bottom:22px;flex:none}
+  .mono svg{position:absolute;inset:0}
+  .mono .m-l{position:absolute;font-family:'Noto Nastaliq Urdu',serif;font-weight:700;color:#c8102e;line-height:1;text-shadow:0 1px 0 #8e0b1f,0 2px 3px rgba(142,11,31,.25)}
+  .mono .m-ain{font-size:72px;right:56px;top:60px}
+  .mono .m-alef{font-size:92px;left:64px;top:36px}
+  .mono .m-date{position:absolute;bottom:-30px;width:100%;text-align:center;font:500 13px 'Tajawal',sans-serif;letter-spacing:3px;color:var(--gold);direction:ltr}
+  @media (max-height:700px){.mono{transform:scale(.8);margin:-20px 0 0}}
+  @keyframes pulse{50%{opacity:.35}}
+
+  /* ===== Floating petals ===== */
+  .petal{position:fixed;top:-30px;z-index:5;pointer-events:none;color:var(--rose);opacity:.6;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+  /* ===== Sections ===== */
+  section{padding-block:80px;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px));text-align:center;position:relative}
+  .wrap{max-width:560px;margin:auto}
+  .divider{color:var(--gold);letter-spacing:8px;margin:14px 0;font-size:1.1rem}
+  h2{font-family:'Aref Ruqaa',serif;font-size:2.2rem;color:var(--gold);font-weight:400;margin-bottom:6px}
+  .reveal{transition:transform 1s ease}
+  .reveal.in{animation:rise 1s ease}
+  @keyframes rise{from{transform:translateY(24px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* Hero */
+  #hero{min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(rgba(40,25,20,.35),rgba(40,25,20,.55)),var(--hero-img,linear-gradient(135deg,#c9a27e,#8c5f55));
+    background-size:cover;background-position:center 30%;color:#fff}
+  #hero .basmala{font-size:1.1rem;opacity:.9;margin-bottom:18px}
+  #hero .names{font-family:'Noto Nastaliq Urdu','Aref Ruqaa',serif;font-weight:700;font-size:clamp(2.6rem,11vw,4.4rem);line-height:1.9;text-shadow:0 4px 20px rgba(0,0,0,.35)}
+  #hero .amp{display:block;font-family:'Aref Ruqaa',serif;font-size:.5em;line-height:1;color:var(--gold-light);margin:-6px 0 -4px}
+  #hero .date{margin-top:20px;font-size:1.15rem;letter-spacing:2px;border-top:1px solid rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.5);display:inline-block;padding:6px 22px}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:1.6rem;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
+
+  /* Message */
+  #message p{font-size:1.15rem;margin-bottom:10px}
+  #message .verse{font-family:'Aref Ruqaa',serif;font-size:1.5rem;color:var(--ink);margin:18px 0}
+
+  /* Countdown */
+  #countdown{background:var(--blush)}
+  .timer{display:flex;justify-content:center;gap:8px;margin-top:26px;flex-wrap:wrap}
+  .unit{background:#fff;width:70px;padding:16px 0;border-radius:14px;box-shadow:0 8px 24px rgba(120,80,60,.1);border:1px solid var(--gold-light)}
+  .unit b{display:block;font-size:2rem;color:var(--gold);font-weight:700;line-height:1.1}
+  .unit span{font-size:.9rem}
+  .done-msg{margin-top:20px;font-size:1.3rem;color:var(--rose);display:none}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px}
+  .gallery figure{border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(80,40,30,.12);background:linear-gradient(135deg,#e8cfc0,#c9a27e);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem}
+  .gallery img{display:block;width:100%;height:auto;transition:transform .6s;pointer-events:none;-webkit-user-drag:none}
+  img,#hero{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .gallery figure:hover img{transform:scale(1.06)}
+
+  /* Details */
+  .card{background:#fff;border-radius:18px;padding:28px 22px;margin-top:22px;box-shadow:0 10px 30px rgba(120,80,60,.08);border:1px solid var(--gold-light)}
+  .card .ic{font-size:2rem}
+  .card h3{font-size:1.25rem;margin:6px 0;color:var(--gold)}
+  .btn{display:inline-block;margin-top:14px;padding:11px 26px;border-radius:40px;background:var(--gold);color:#fff;text-decoration:none;font-weight:500;border:none;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px);background:#a3804a}
+  .btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+  .map{width:100%;height:230px;border:0;border-radius:14px;margin-top:16px}
+
+  /* RSVP */
+  #rsvp{background:var(--blush)}
+  #rsvp input,#rsvp select{width:100%;padding:13px 16px;margin-top:12px;border-radius:12px;border:1px solid var(--gold-light);font-family:inherit;font-size:1rem;background:#fff}
+  footer{padding:50px 20px 110px;text-align:center}
+  footer .script{font-size:2rem;color:var(--gold)}
+
+  /* Music button */
+  #musicBtn{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:calc(22px + env(safe-area-inset-left,0px));z-index:20;width:52px;height:52px;border-radius:50%;border:none;background:var(--gold);color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2);display:none}
+  #musicBtn.playing{animation:spin 4s linear infinite}
+  #musicBtn.hint{animation:pulse 1.2s infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<script>document.documentElement.lang='ar';document.documentElement.dir='rtl';document.body.classList.add('locked');</script>
+
+<!-- =================== Intro / Envelope =================== -->
+<div id="intro">
+  <div class="mono" aria-label="ع أ">
+    <svg viewBox="0 0 200 200" aria-hidden="true" id="wreath"><circle cx="100" cy="100" r="98" fill="#fffdf9"/></svg>
+    <span class="m-l m-ain" id="monoA"></span><span class="m-l m-alef" id="monoB"></span>
+    <div class="m-date" id="monoDate"></div>
+  </div>
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="env-letter script" id="envInitials">أ & س</div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="seal">❤</div>
+  </div>
+  <div class="tap">اضغط لفتح الدعوة 💌</div>
+</div>
+
+<button id="musicBtn" aria-label="تشغيل / إيقاف الموسيقى">🎵</button>
+<audio id="music" loop preload="auto"></audio>
+
+<!-- =================== Hero =================== -->
+<section id="hero">
+  <div>
+    <div class="basmala">بسم الله الرحمن الرحيم</div>
+    <div class="names"><span id="groom"></span><span class="amp">&</span><span id="bride"></span></div>
+    <div class="date" id="heroDate"></div>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</section>
+
+<!-- =================== Message =================== -->
+<section id="message">
+  <div class="wrap reveal">
+    <div class="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</div>
+    <div class="divider">✦ ✦ ✦</div>
+    <p id="inviteText"></p>
+  </div>
+</section>
+
+<!-- =================== Countdown =================== -->
+<section id="countdown">
+  <div class="wrap reveal">
+    <h2>باقي على فرحنا</h2>
+    <div class="timer">
+      <div class="unit"><b id="d">0</b><span>يوم</span></div>
+      <div class="unit"><b id="h">0</b><span>ساعة</span></div>
+      <div class="unit"><b id="m">0</b><span>دقيقة</span></div>
+      <div class="unit"><b id="s">0</b><span>ثانية</span></div>
+    </div>
+    <div class="done-msg" id="doneMsg">النهارده الفرح 🎉 مستنيينكم!</div>
+  </div>
+</section>
+
+<!-- =================== Gallery =================== -->
+<section id="photos">
+  <div class="wrap reveal">
+    <h2>حكايتنا</h2>
+    <div class="divider">✦</div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- =================== Details =================== -->
+<section id="details" style="background:#fff8f0">
+  <div class="wrap reveal">
+    <h2>تفاصيل الفرح</h2>
+    <div class="card">
+      <div class="ic">📅</div>
+      <h3>الميعاد</h3>
+      <div id="dateText"></div>
+      <div id="timeText"></div>
+      <a class="btn ghost" id="calBtn" target="_blank" rel="noopener">أضف للتقويم</a>
+    </div>
+    <div class="card">
+      <div class="ic">📍</div>
+      <h3 id="venueName"></h3>
+      <div id="venueAddress"></div>
+      <a class="btn" id="mapBtn" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== RSVP =================== -->
+<section id="rsvp">
+  <div class="wrap reveal">
+    <h2>هتشرفنا؟</h2>
+    <p>أكّد حضورك عشان نجهزلك مكانك 🤍</p>
+    <form id="rsvpForm">
+      <input id="guestName" placeholder="اسمك" required>
+      <select id="guestCount">
+        <option value="1">فرد واحد</option>
+        <option value="2">فردين</option>
+        <option value="3">3 أفراد</option>
+        <option value="4">4 أفراد أو أكتر</option>
+      </select>
+      <a class="btn" id="rsvpBtn" target="_blank" rel="noopener">أكّد الحضور على واتساب</a>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="script names-font" id="footerNames" style="line-height:2"></div>
+  <p>وجودكم هو أحلى هدية ❤️</p>
+</footer>
+
+<script>
+/* ==========================================================
+   ✏️ عدّل البيانات هنا بس — كل الصفحة بتتملي منها تلقائيًا
+   ========================================================== */
+const CONFIG = {
+  groom: "عبدالله",
+  bride: "أماني",
+  date: "2026-12-16T19:00:00+02:00",    // ميعاد الفرح بتوقيت مصر
+  timeLabel: "بعد صلاة العشاء — الساعة 7:00 مساءً",
+  inviteText: "بكل الحب والفرحة، يسعدنا ويشرفنا دعوتكم لمشاركتنا فرحتنا بزفاف عبدالله وأماني. وجودكم معانا هيكمّل فرحتنا 🤍",
+  venueName: "مسجد فريد خميس",
+  venueAddress: "مدينة العاشر من رمضان",
+  mapQuery: "مسجد فريد خميس العاشر من رمضان", // اسم المكان أو الإحداثيات للخريطة
+  whatsapp: "201037333321",                // رقم واتساب لتأكيد الحضور (بكود الدولة من غير +)
+  music: "media/song.mp3",
+  heroImage: "media/w1.jpg",
+  photos: ["media/w2.jpg", "media/w3.jpg", "media/w4.jpg", "media/w5.jpg", "media/w6.jpg"]
+};
+
+/* ================= Fill the page ================= */
+const $ = id => document.getElementById(id);
+const dt = new Date(CONFIG.date);
+const arDate = dt.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+$('groom').textContent = CONFIG.groom;
+$('bride').textContent = CONFIG.bride;
+$('envInitials').textContent = 'دعوة زفاف';
+$('monoA').textContent = CONFIG.groom[0];
+(function drawWreath() {
+  const svg = $('wreath'), NS = 'http://www.w3.org/2000/svg', R = 84;
+  const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); };
+  [-1, 1].forEach(side => {
+    // branch from the bottom (90deg) up each side, leaving a gap at the top
+    const a0 = 98, a1 = 238, steps = 15;
+    const pts = [];
+    for (let i = 0; i <= 40; i++) { const a = (90 + side * (a0 - 90 + (a1 - a0) * i / 40)) * Math.PI / 180; pts.push((100 + R * Math.cos(a)).toFixed(1) + ',' + (100 + R * Math.sin(a)).toFixed(1)); }
+    add('polyline', { points: pts.join(' '), fill: 'none', stroke: '#b9ad9a', 'stroke-width': '.9' });
+    for (let i = 0; i < steps; i++) {
+      const deg = 90 + side * (a0 - 90 + (a1 - a0) * (i + .5) / steps), a = deg * Math.PI / 180;
+      const x = 100 + R * Math.cos(a), y = 100 + R * Math.sin(a);
+      const tangent = deg + side * 90;
+      [-1, 1].forEach(o => {
+        const off = 6, lx = x + Math.cos(a) * o * off * .55, ly = y + Math.sin(a) * o * off * .55;
+        add('ellipse', { cx: lx.toFixed(1), cy: ly.toFixed(1), rx: 5.2, ry: 2.1, fill: o > 0 ? '#c9bfae' : '#ddd5c7',
+          transform: `rotate(${(tangent + o * 35 * side).toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})` });
+      });
+    }
+  });
+})();
+$('monoB').textContent = CONFIG.bride[0];
+$('monoDate').textContent = dt.getDate() + ' · ' + (dt.getMonth() + 1) + ' · ' + dt.getFullYear();
+$('heroDate').textContent = dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+$('inviteText').textContent = CONFIG.inviteText;
+$('dateText').textContent = arDate;
+$('timeText').textContent = CONFIG.timeLabel;
+$('venueName').textContent = CONFIG.venueName;
+$('venueAddress').textContent = CONFIG.venueAddress;
+$('footerNames').textContent = CONFIG.groom + ' & ' + CONFIG.bride;
+const q = encodeURIComponent(CONFIG.mapQuery);
+$('mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + q;
+if (CONFIG.heroImage) $('hero').style.setProperty('--hero-img', `url("${CONFIG.heroImage}")`);
+
+CONFIG.photos.forEach(src => {
+  const f = document.createElement('figure');
+  if (src) { const img = document.createElement('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; f.appendChild(img); }
+  else f.textContent = '♡';
+  $('gallery').appendChild(f);
+});
+
+/* ================= Envelope open + music ================= */
+const music = $('music'), musicBtn = $('musicBtn');
+if (CONFIG.music) music.src = CONFIG.music;
+
+let opened = false;
+$('intro').addEventListener('click', () => {
+  if (opened) return; opened = true;
+  $('envelope').classList.add('open');
+  if (CONFIG.music) {
+    musicBtn.style.display = 'block';
+    const p = music.play();
+    if (p) p.then(() => musicBtn.classList.add('playing')).catch(() => musicBtn.classList.add('hint'));
+  }
+  setTimeout(() => { $('intro').classList.add('gone'); document.body.classList.remove('locked'); startPetals(); }, 1600);
+});
+musicBtn.addEventListener('click', () => {
+  musicBtn.classList.remove('hint');
+  if (music.paused) { music.play().then(() => musicBtn.classList.add('playing')).catch(() => {}); }
+  else { music.pause(); musicBtn.classList.remove('playing'); }
+});
+
+/* ================= Countdown ================= */
+function tick() {
+  const diff = dt - new Date();
+  if (diff <= 0) { $('doneMsg').style.display = 'block'; ['d','h','m','s'].forEach(k => $(k).textContent = 0); return; }
+  $('d').textContent = Math.floor(diff / 864e5);
+  $('h').textContent = Math.floor(diff / 36e5) % 24;
+  $('m').textContent = Math.floor(diff / 6e4) % 60;
+  $('s').textContent = Math.floor(diff / 1e3) % 60;
+}
+tick(); setInterval(tick, 1000);
+
+/* ================= Add to Google Calendar ================= */
+const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+const end = new Date(dt.getTime() + 3 * 36e5);
+$('calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+  + '&text=' + encodeURIComponent('فرح ' + CONFIG.groom + ' و ' + CONFIG.bride)
+  + '&dates=' + fmt(dt) + '/' + fmt(end)
+  + '&location=' + encodeURIComponent(CONFIG.venueName + ' - ' + CONFIG.venueAddress);
+
+/* ================= RSVP via WhatsApp ================= */
+function updateRsvp() {
+  const name = $('guestName').value.trim() || '...';
+  const count = $('guestCount').selectedOptions[0].text;
+  const msg = `أهلاً 🤍 أنا ${name}، هشرفكم في فرح ${CONFIG.groom} و ${CONFIG.bride} (${count}) 💍`;
+  $('rsvpBtn').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
+}
+$('guestName').addEventListener('input', updateRsvp);
+$('guestCount').addEventListener('change', updateRsvp);
+$('rsvpForm').addEventListener('submit', e => e.preventDefault());
+updateRsvp();
+
+/* ================= Make saving photos harder ================= */
+document.addEventListener('contextmenu', e => { if (e.target.closest('img, figure, #hero')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
+/* ================= Scroll reveal ================= */
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold:.2});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ================= Petals ================= */
+function startPetals() {
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = ['❀','✿','♡'][i % 3];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = 12 + Math.random() * 14 + 'px';
+    p.style.animationDuration = 8 + Math.random() * 10 + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    document.body.appendChild(p);
+  }
+}
+</script>
+
+</body>
+</html>
