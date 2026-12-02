@@ -101,6 +101,9 @@
   /* Details */
   .card{background:#fff;border-radius:18px;padding:28px 22px;margin-top:22px;box-shadow:0 10px 30px rgba(120,80,60,.08);border:1px solid var(--gold-light)}
   .card .ic{font-size:2rem}
+  .cal-ic{width:64px;margin:0 auto 4px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(120,40,30,.15);border:1px solid var(--gold-light)}
+  .cal-ic span{display:block;background:var(--rose);color:#fff;font-size:.8rem;font-weight:700;padding:3px 0}
+  .cal-ic b{display:block;font-size:1.9rem;line-height:1.35;color:var(--ink)}
   .card h3{font-size:1.25rem;margin:6px 0;color:var(--gold)}
   .btn{display:inline-block;margin-top:14px;padding:11px 26px;border-radius:40px;background:var(--gold);color:#fff;text-decoration:none;font-weight:500;border:none;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s,background .2s}
   .btn:hover{transform:translateY(-2px);background:#a3804a}
@@ -188,7 +191,7 @@
   <div class="wrap reveal">
     <h2>تفاصيل الفرح</h2>
     <div class="card">
-      <div class="ic">📅</div>
+      <div class="cal-ic" aria-hidden="true"><span id="calMonth"></span><b id="calDay"></b></div>
       <h3>الميعاد</h3>
       <div id="dateText"></div>
       <div id="timeText"></div>
@@ -280,6 +283,8 @@ $('monoDate').textContent = dt.getDate() + ' · ' + (dt.getMonth() + 1) + ' · '
 $('heroDate').textContent = dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
 $('inviteText').textContent = CONFIG.inviteText;
 $('dateText').textContent = arDate;
+$('calMonth').textContent = dt.toLocaleDateString('ar-EG', {month:'long'});
+$('calDay').textContent = dt.toLocaleDateString('ar-EG', {day:'numeric'});
 $('timeText').textContent = CONFIG.timeLabel;
 $('venueName').textContent = CONFIG.venueName;
 $('venueAddress').textContent = CONFIG.venueAddress;
