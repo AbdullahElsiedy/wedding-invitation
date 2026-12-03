@@ -11,10 +11,10 @@
 <title>عبدالله وأماني</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Nastaliq+Urdu:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --gold:#b8955a; --gold-light:#e6d2a8; --ink:#3b2f2a; --cream:#fbf7f1; --blush:#f7ecea; --rose:#a8232b;
+    --gold:#b08d57; --gold-light:#e3cfa6; --ink:#3a2226; --cream:#fbf6ef; --blush:#f5ebe4; --rose:#7a1526; --wine:#5c0f1c; --wine-2:#7a1a2b;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -25,25 +25,26 @@
 
   /* ===== Envelope intro ===== */
   #intro{cursor:pointer;position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
-    background:radial-gradient(circle at 50% 40%,#fffaf2 0%,var(--blush) 70%);transition:opacity 1s ease,visibility 1s}
+    background:radial-gradient(circle at 50% 35%,#fffaf3 0%,#f3e6dc 75%);transition:opacity 1s ease,visibility 1s;gap:18px}
+  .wd{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:6px;color:var(--gold);font-size:1.05rem;text-transform:uppercase;direction:ltr}
   #intro.gone{opacity:0;visibility:hidden}
   .envelope{position:relative;width:min(320px,80vw);aspect-ratio:1.45;cursor:pointer;perspective:900px}
-  .env-back{position:absolute;inset:0;background:#e9d6c3;border-radius:6px;box-shadow:0 20px 40px rgba(80,50,30,.18)}
-  .env-letter{position:absolute;left:8%;right:8%;top:10%;bottom:8%;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;
-    font-size:1.6rem;color:var(--gold);transition:transform 1s .5s ease}
+  .env-back{position:absolute;inset:0;background:var(--wine);border-radius:6px;box-shadow:0 22px 44px rgba(60,10,20,.35)}
+  .env-letter{position:absolute;left:12%;right:12%;top:6%;bottom:10%;background:#fff;border-radius:3px;padding:6px;box-shadow:0 6px 16px rgba(0,0,0,.25);transform:rotate(-3deg);transition:transform 1s .5s ease}
+  .env-letter img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:2px}
   .env-front{position:absolute;inset:0;border-radius:6px;overflow:hidden;pointer-events:none}
-  .env-front::before,.env-front::after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:calc(min(320px,80vw)/1.45*.62) solid #f1e2d1}
+  .env-front::before,.env-front::after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:calc(min(320px,80vw)/1.45*.62) solid var(--wine-2)}
   .env-front::before{left:0;border-right:calc(min(320px,80vw)*.5) solid transparent}
   .env-front::after{right:0;border-left:calc(min(320px,80vw)*.5) solid transparent}
   .env-flap{position:absolute;top:0;left:0;right:0;height:60%;transform-origin:top;transition:transform .7s ease;z-index:3}
-  .env-flap::before{content:"";position:absolute;inset:0;background:#dfc6ad;clip-path:polygon(0 0,100% 0,50% 100%)}
+  .env-flap::before{content:"";position:absolute;inset:0;background:#6a1322;clip-path:polygon(0 0,100% 0,50% 100%)}
   .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;z-index:4;
-    background:radial-gradient(circle at 35% 35%,#d0454c,#8c1a21);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+    background:radial-gradient(circle at 35% 30%,#f3dc9c,#c49a4a 55%,#8c6526);color:#6b4a17;border:3px solid #d8b56a;display:flex;align-items:center;justify-content:center;font-size:1.3rem;
     box-shadow:0 4px 10px rgba(0,0,0,.2);transition:opacity .4s}
   .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
   .envelope.open .seal{opacity:0}
-  .envelope:not(.open) .env-letter{color:transparent}
-  .envelope.open .env-letter{transform:translateY(-55%)}
+  .envelope.open .env-letter{transform:translateY(-58%) rotate(-3deg)}
+  .roses{position:absolute;width:44%;left:-14%;top:-22%;z-index:5;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(60,10,20,.3))}
   .tap{font-family:'Aref Ruqaa',serif;font-size:1.35rem;color:var(--rose);animation:pulse 1.8s infinite}
   .mono{position:relative;width:200px;height:200px;margin-bottom:22px;flex:none}
   .mono svg{position:absolute;inset:0}
@@ -81,6 +82,20 @@
   /* Message */
   #message p{font-size:1.15rem;margin-bottom:10px}
   #message .verse{font-family:'Aref Ruqaa',serif;font-size:1.5rem;color:var(--ink);margin:18px 0}
+
+  /* Party info (wine band) */
+  #party{background:linear-gradient(180deg,var(--wine) 0%,#430a16 100%);color:#f6e9d6}
+  #party h2{color:#e8cf9a}
+  .parents{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 6px;border-block:1px solid rgba(232,207,154,.35)}
+  .parents > div{padding:16px 8px;min-width:0}
+  .parents > div + div{border-inline-start:1px solid rgba(232,207,154,.35)}
+  .parents small,.couple small{display:block;font-size:.82rem;color:#d9bf8a;letter-spacing:.5px}
+  .parents b{display:block;font-size:1.12rem;font-weight:700;margin-top:4px}
+  .invite-line{margin:18px 0 4px;font-size:1.05rem;opacity:.92}
+  .couple{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+  .couple .nm{font-family:'Noto Nastaliq Urdu','Aref Ruqaa',serif;font-weight:700;font-size:2.3rem;line-height:2;color:#fff}
+  .couple .amp{font-family:'Aref Ruqaa',serif;color:#e8cf9a;font-size:1.4rem;line-height:1;margin:4px 0}
+  .pdate{margin-top:22px;display:inline-block;padding:8px 22px;border:1px solid rgba(232,207,154,.5);border-radius:40px;color:#f6e9d6;font-size:1rem}
 
   /* Countdown */
   #countdown{background:var(--blush)}
@@ -125,6 +140,7 @@
 
 <!-- =================== Intro / Envelope =================== -->
 <div id="intro">
+  <div class="wd">Wedding Day</div>
   <div class="mono" aria-label="ع أ">
     <svg viewBox="0 0 200 200" aria-hidden="true" id="wreath"><circle cx="100" cy="100" r="98" fill="#fffdf9"/></svg>
     <img class="m-img" src="media/monogram.png" alt="">
@@ -132,10 +148,11 @@
   </div>
   <div class="envelope" id="envelope">
     <div class="env-back"></div>
-    <div class="env-letter script" id="envInitials">أ & س</div>
+    <div class="env-letter" id="envLetter"><img id="envPhoto" alt=""></div>
     <div class="env-front"></div>
     <div class="env-flap"></div>
     <div class="seal">❤</div>
+    <svg class="roses" id="roses" viewBox="0 0 160 140" aria-hidden="true"></svg>
   </div>
   <div class="tap">اضغط لفتح الدعوة 💌</div>
 </div>
@@ -159,6 +176,24 @@
     <div class="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</div>
     <div class="divider">✦ ✦ ✦</div>
     <p id="inviteText"></p>
+  </div>
+</section>
+
+<!-- =================== Party info =================== -->
+<section id="party">
+  <div class="wrap reveal">
+    <h2>معلومات الحفل</h2>
+    <div class="parents">
+      <div><small>والد العريس</small><b id="gFather"></b></div>
+      <div><small>والد العروسة</small><b id="bFather"></b></div>
+    </div>
+    <p class="invite-line">يتشرفون بدعوتكم لحضور حفل زفاف نجليهما</p>
+    <div class="couple">
+      <span class="nm" id="pGroom"></span><small>العريس</small>
+      <span class="amp">&</span>
+      <span class="nm" id="pBride"></span><small>العروسة</small>
+    </div>
+    <div class="pdate" id="pDate"></div>
   </div>
 </section>
 
@@ -235,6 +270,8 @@
 const CONFIG = {
   groom: "عبدالله",
   bride: "أماني",
+  groomFather: "مسعد محمد أحمد",
+  brideFather: "أشرف أحمد راغب",
   date: "2026-12-16T19:00:00+02:00",    // ميعاد الفرح بتوقيت مصر
   timeLabel: "بعد صلاة العشاء — الساعة 7:00 مساءً",
   inviteText: "بكل الحب والفرحة، يسعدنا ويشرفنا دعوتكم لمشاركتنا فرحتنا بزفاف عبدالله وأماني. وجودكم معانا هيكمّل فرحتنا 🤍",
@@ -244,6 +281,7 @@ const CONFIG = {
   whatsapp: "201037333321",                // رقم واتساب لتأكيد الحضور (بكود الدولة من غير +)
   music: "media/song.mp3",
   heroImage: "media/w1.jpg",
+  envelopePhoto: "media/w4.jpg",          // الصورة اللي بتطلع من الظرف
   photos: ["media/w2.jpg", "media/w3.jpg", "media/w4.jpg", "media/w5.jpg", "media/w6.jpg"]
 };
 
@@ -253,8 +291,32 @@ const dt = new Date(CONFIG.date);
 const arDate = dt.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
 $('groom').textContent = CONFIG.groom;
+$('gFather').textContent = CONFIG.groomFather;
+$('bFather').textContent = CONFIG.brideFather;
+$('pGroom').textContent = CONFIG.groom;
+$('pBride').textContent = CONFIG.bride;
+(function drawRoses() {
+  const svg = $('roses'), NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  // leaves first so roses sit on top
+  [[18,92,-35],[58,112,20],[118,70,40],[30,40,-70],[96,118,70]].forEach(([x,y,r]) =>
+    add('ellipse', { cx:x, cy:y, rx:17, ry:7, fill:'#3f5a3a', transform:`rotate(${r} ${x} ${y})` }));
+  const rose = (cx, cy, R, base, light) => {
+    const g = add('g', {});
+    add('circle', { cx, cy, r:R, fill:base }, g);
+    let d = '';
+    for (let t = 0; t <= 5.2 * Math.PI; t += .2) {
+      const rr = R * .9 * (1 - t / (5.6 * Math.PI));
+      d += (d ? 'L' : 'M') + (cx + rr * Math.cos(t)).toFixed(1) + ' ' + (cy + rr * Math.sin(t)).toFixed(1);
+    }
+    add('path', { d, fill:'none', stroke:light, 'stroke-width':R * .11, 'stroke-linecap':'round', opacity:.75 }, g);
+  };
+  rose(52, 70, 30, '#6e0f1f', '#a3263a');
+  rose(96, 92, 22, '#7d1426', '#b23146');
+  rose(30, 104, 17, '#efe1d2', '#c9b49e');
+})();
 $('bride').textContent = CONFIG.bride;
-$('envInitials').textContent = 'دعوة زفاف';
+$('envPhoto').src = CONFIG.envelopePhoto || CONFIG.heroImage;
 (function drawWreath() {
   const svg = $('wreath'), NS = 'http://www.w3.org/2000/svg', R = 84;
   const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); };
@@ -278,6 +340,7 @@ $('envInitials').textContent = 'دعوة زفاف';
 })();
 $('monoDate').textContent = dt.getDate() + ' · ' + (dt.getMonth() + 1) + ' · ' + dt.getFullYear();
 $('heroDate').textContent = dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+$('pDate').textContent = arDate + ' · ' + CONFIG.timeLabel.split('—').pop().trim() + ' · ' + CONFIG.venueName;
 $('inviteText').textContent = CONFIG.inviteText;
 $('dateText').textContent = arDate;
 $('calMonth').textContent = dt.toLocaleDateString('ar-EG', {month:'long'});
